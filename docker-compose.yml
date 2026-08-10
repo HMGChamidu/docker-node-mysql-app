@@ -1,0 +1,24 @@
+services:
+  # 1. Database Service (MySQL)
+  db:
+    image: mysql:8.0
+    container_name: node_mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: test_db
+    # MySQL එකට පිටතින් Ports ඕන නැති නිසා Ports අයින් කළා.
+
+  # 2. Node.js Application Service
+  web:
+    build: .
+    container_name: node_web_app
+    ports:
+      - "8081:3000"  # Computer එකේ 8081 port එක Container එකේ 3000 ට Map කළා
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+      DB_NAME: test_db
+    depends_on:
+      - db
